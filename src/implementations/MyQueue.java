@@ -27,5 +27,89 @@ import utilities.QueueADT;
  */
 public class MyQueue implements QueueADT
 {
+	private MyDLL elements;
+	
+	public MyQueue() {
+		elements = new MyDLL();
+	}
+
+	@Override
+	public void enqueue(String toAdd) throws NullPointerException {
+		elements.add(toAdd);
+		
+	}
+
+	@Override
+	public String dequeue() throws EmptyQueueException {
+		if (elements.isEmpty()) throw new EmptyQueueException();
+		
+		String removed = elements.remove(0);
+		return removed;
+	}
+
+	@Override
+	public String peek() throws EmptyQueueException {
+		if (elements.isEmpty()) throw new EmptyQueueException();
+		
+		return elements.get(0);
+	}
+
+	@Override
+	public void dequeueAll() {
+		elements.clear();
+		
+	}
+
+	@Override
+	public boolean isEmpty() {
+		return elements.isEmpty();
+	}
+
+	@Override
+	public boolean contains(String toFind) throws NullPointerException {
+		if (toFind == null) throw new NullPointerException();
+		
+		return elements.contains(toFind);
+	}
+
+	@Override
+	public int search(String toFind) {
+		int index = elements.indexOf(toFind);
+		if (index == -1) return -1;
+		return index + 1; //1-Based position rather than 0-based
+
+	}
+
+	@Override
+	public Iterator iterator() {
+		return elements.iterator();
+	}
+
+	@Override
+	public boolean equals(QueueADT that) {
+		if (that == null || that.size() != this.size()) return false;
+		
+		Iterator thisIterator = this.iterator();
+		Iterator thatIterator = that.iterator();
+		
+		while (thisIterator.hasNext()) {
+			if (!(thisIterator.next().equals(thatIterator.next()))) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	@Override
+	public String[] toArray(String[] holder) throws NullPointerException {
+		if (holder == null) throw new NullPointerException();
+		
+		return elements.toArray(holder);
+	}
+
+	@Override
+	public int size() {
+		return elements.size();
+	}
     
 }
