@@ -11,13 +11,51 @@ import implementations.MyStack;
 import java.io.File;
 import java.io.FileNotFoundException;
 
+/**
+ * Parses a source code file to identify mismatched, missing, and extra brackets.
+ * <p>
+ * The parser supports parentheses (), curly braces {}, square brackets [],
+ * and angle brackets <>. It uses a stack to track opening brackets and
+ * queues to keep track of unmatched brackets and their corresponding line
+ * numbers. Detected syntax errors are printed in ascending line-number order.
+ * <p>
+ * Single-line comments beginning with {@code //} are ignored. The parser
+ * also attempts to distinguish angle brackets used as comparison operators
+ * from actual brackets.
+ */
 public class Parser {
+	
+	// The name or path of the file to parse.
 	String filename;
 
+	/**
+     * Constructs a Parser for the specified file.
+     *
+     * @param filename the name or path of the file to parse
+     */
 	public Parser(String filename) {
 		this.filename = filename;
 	}
 	
+	/**
+     * Reads the specified file and checks for bracket syntax errors.
+     * <p>
+     * Opening brackets are pushed onto a stack along with their line numbers.
+     * When a closing bracket is encountered, it is compared against the most
+     * recently encountered opening bracket. Unmatched brackets are stored
+     * in queues for later processing.
+     * <p>
+     * At the end of the file, any remaining opening brackets are transferred
+     * from the stack into the error queue. The unmatched brackets are then
+     * processed, and errors are printed in ascending line-number order.
+     * <p>
+     * Lines beginning with {@code //} are skipped. Angle brackets that appear
+     * to be comparison operators are also ignored.
+     *
+     * @throws NullPointerException if an operation encounters an unexpected
+     *         null reference
+     * @throws EmptyQueueException if an empty queue operation is attempted
+     */
 	public void parseFile() throws NullPointerException, EmptyQueueException {
 		
 		MyQueue errorQ = new MyQueue(); // Holds opening brackets
@@ -168,8 +206,23 @@ public class Parser {
 			
 	}
 	
-	// Helper function to determine if < or > is a comparison operator rather than a bracket
-	// This implementation is not perfect but is decently reliable within the scope of the assignment
+	/**
+     * Attempts to determine whether an angle bracket character (< or >) is being used
+     * as a comparison operator rather than as a bracket.
+     * <p>
+     * The method checks the surrounding characters for patterns commonly
+     * associated with comparison operators:
+     * <ul>
+     *     <li>A space immediately before and after the character.</li>
+     *     <li>An equals sign immediately following the character (<= or >=).</li>
+     * </ul>
+     * This may not correctly identify every possible use of angle brackets.
+     *
+     * @param line the current line of source code being examined
+     * @param index the position of the angle bracket character in the line
+     * @return true if the character appears to be a comparison operator;
+     *         false otherwise
+     */
 	private boolean isGreaterOrLessSymbol(String line, int index) {
 		char c = line.charAt(index);
 		
