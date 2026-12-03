@@ -2,6 +2,7 @@ package appDomain;
 
 import java.util.Map;
 import java.util.Scanner;
+import java.util.TreeMap;
 
 import exceptions.EmptyQueueException;
 import implementations.MyQueue;
@@ -19,14 +20,12 @@ public class Parser {
 	
 	public void parseFile() throws NullPointerException, EmptyQueueException {
 		
-		File file = new File(filename);
 		MyQueue errorQ = new MyQueue(); // Holds opening brackets
 		MyQueue errorQLine = new MyQueue(); // Holds line numbers from errorQ
 		MyQueue extrasQ = new MyQueue(); // Holds closing brackets
 		MyQueue extrasQLine = new MyQueue(); // Holds line numbers from extrasQ
 		MyStack stack = new MyStack(); // Holds opening brackets
 		MyStack stackLine = new MyStack(); // Holds line numbers from stack
-		Scanner sc = null;
 		int errorCount = 0;
 		int lineNumber = 0;
 		
@@ -37,14 +36,9 @@ public class Parser {
 			"]", "[",
 			">", "<"
 		);
-				
 
-		try {
-			sc = new Scanner(file);
-		} catch (FileNotFoundException e) {
-			e.printStackTrace(); 
-			return;
-		}
+		try (Scanner sc = new Scanner(new File(filename))){
+
 			
 			while (sc.hasNextLine()) {
 				String line = sc.nextLine();
@@ -100,10 +94,9 @@ public class Parser {
 								while (!stack.peek().equals(bracketPairs.get(c))) {
 									String temp = stack.pop();
 									String tempLine = stackLine.pop();
+									
 									errorQ.enqueue(temp);
 									errorQLine.enqueue(tempLine);
-									System.out.println("Line " + tempLine + ": Syntax error on \"" + temp + "\".");
-									errorCount++;
 								}
 								
 								// Pop the matching bracket
@@ -120,8 +113,11 @@ public class Parser {
 				}
 				
 			}
+		} catch (FileNotFoundException e) {
+				System.out.println("File not found: " + filename);
+			}
 			// Reached end of file
-			sc.close();
+			
 			
 			// Deal with remainders in stack and queues
 			// If stack is not empty
@@ -130,17 +126,20 @@ public class Parser {
 				errorQLine.enqueue(stackLine.pop());
 			}
 			
+			// Tree Map to print the errors in ascending line order
+			TreeMap<Integer, String> errorMap = new TreeMap<>();
+			
 			// Repeat until both queues are empty
 			while (errorQ.size() > 0 || extrasQ.size() > 0) {
 				
 				// If either queue is empty
 				if (errorQ.size() == 0) {
 					errorCount++;
-					System.out.println("Line " + extrasQLine.dequeue() + ": Syntax error on \"" + extrasQ.dequeue() + "\".");
+					errorMap.put(Integer.parseInt(extrasQLine.dequeue()), extrasQ.dequeue());
 				}
 				else if (extrasQ.size() == 0) {
 					errorCount++;
-					System.out.println("Line " + errorQLine.dequeue() + ": Syntax error on \"" + errorQ.dequeue() + "\".");
+					errorMap.put(Integer.parseInt(errorQLine.dequeue()), errorQ.dequeue());
 				}
 				
 				// If neither queue is empty
@@ -154,12 +153,17 @@ public class Parser {
 					}
 					else {
 						errorCount++;
-						System.out.println("Line " + errorQLine.dequeue() + ": Syntax error on \"" + errorQ.dequeue() + "\".");
+						errorMap.put(Integer.parseInt(errorQLine.dequeue()), errorQ.dequeue());
+						
 					}
 				}
 				
 			}
 			
+			
+			errorMap.forEach((line, error) -> {
+				System.out.println("Line " + line + ": Syntax error on \"" + error + "\".");
+			});
 			System.out.println(errorCount + " error(s) in file " + filename);
 			
 	}
