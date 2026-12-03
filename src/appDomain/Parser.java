@@ -5,6 +5,7 @@ import java.util.Scanner;
 import java.util.TreeMap;
 
 import exceptions.EmptyQueueException;
+import implementations.MyArrayList;
 import implementations.MyQueue;
 import implementations.MyStack;
 
@@ -153,6 +154,7 @@ public class Parser {
 			}
 		} catch (FileNotFoundException e) {
 				System.out.println("File not found: " + filename);
+				return;
 			}
 			// Reached end of file
 			
@@ -165,7 +167,7 @@ public class Parser {
 			}
 			
 			// Tree Map to print the errors in ascending line order
-			TreeMap<Integer, String> errorMap = new TreeMap<>();
+			TreeMap<Integer, MyArrayList> errorMap = new TreeMap<>();
 			
 			// Repeat until both queues are empty
 			while (errorQ.size() > 0 || extrasQ.size() > 0) {
@@ -173,11 +175,11 @@ public class Parser {
 				// If either queue is empty
 				if (errorQ.size() == 0) {
 					errorCount++;
-					errorMap.put(Integer.parseInt(extrasQLine.dequeue()), extrasQ.dequeue());
+					addError(errorMap, extrasQLine.dequeue(), extrasQ.dequeue());
 				}
 				else if (extrasQ.size() == 0) {
 					errorCount++;
-					errorMap.put(Integer.parseInt(errorQLine.dequeue()), errorQ.dequeue());
+					addError(errorMap, errorQLine.dequeue(), errorQ.dequeue());
 				}
 				
 				// If neither queue is empty
@@ -191,7 +193,7 @@ public class Parser {
 					}
 					else {
 						errorCount++;
-						errorMap.put(Integer.parseInt(errorQLine.dequeue()), errorQ.dequeue());
+						addError(errorMap, errorQLine.dequeue(), errorQ.dequeue());
 						
 					}
 				}
@@ -199,8 +201,10 @@ public class Parser {
 			}
 			
 			
-			errorMap.forEach((line, error) -> {
-				System.out.println("Line " + line + ": Syntax error on \"" + error + "\".");
+			errorMap.forEach((line, errors) -> {
+				for (int i = 0; i < errors.size(); i++) {
+					System.out.println("Line " + line + ": Syntax error on \"" + errors.get(i) + "\".");
+				}
 			});
 			System.out.println(errorCount + " error(s) in file " + filename);
 			
@@ -247,6 +251,20 @@ public class Parser {
 		}
 		
 		return false;
+	}
+	
+	/**
+	 * Helper function to fix the problem of only being able to see one error per line.
+	 * Adds a syntax error to the error map under its corresponding line number.
+	 * If the line number already exists, the error is added to its existing list.
+	 *
+	 * @param errorMap the map containing syntax errors organized by line number
+	 * @param line the line number where the error occurred
+	 * @param error the unmatched bracket causing the syntax error
+	 */
+	private void addError(TreeMap<Integer, MyArrayList> errorMap, String line, String error) {
+	    errorMap.computeIfAbsent(Integer.parseInt(line), k -> new MyArrayList())
+	            .add(error);
 	}
 
 }
