@@ -6,7 +6,13 @@ import exceptions.EmptyQueueException;
 public class Driver {
 
 	public static void main(String[] args) throws NullPointerException, EmptyQueueException {
-		Parser parser = new Parser("res/testC3.txt");
+		
+		if (args.length != 1) {
+			System.err.println("ERROR: Please provide exactly one argument with the file to parse.");
+			return;
+		}
+		
+		Parser parser = new Parser(args[0]);
 		
 		parser.parseFile();
 
