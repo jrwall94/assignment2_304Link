@@ -200,13 +200,21 @@ public class Parser {
 				
 			}
 			
+			if (errorCount == 0) {
+				System.out.println("File: " + filename + " has no errors.");
+			}
 			
-			errorMap.forEach((line, errors) -> {
-				for (int i = 0; i < errors.size(); i++) {
-					System.out.println("Line " + line + ": Syntax error on \"" + errors.get(i) + "\".");
-				}
-			});
-			System.out.println(errorCount + " error(s) in file " + filename);
+			else {
+				System.out.println("Errors in file " + filename + ":");
+				
+				errorMap.forEach((line, errors) -> {
+					for (int i = 0; i < errors.size(); i++) {
+						System.out.println("Line " + line + ": Syntax error on \"" + errors.get(i) + "\".");
+					}
+				});
+				
+				System.out.println(errorCount + " error(s) found.");
+			}
 			
 	}
 	
