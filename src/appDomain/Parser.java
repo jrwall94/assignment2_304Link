@@ -40,6 +40,7 @@ public class Parser {
 	
 	/**
      * Reads the specified file and checks for bracket syntax errors.
+     * Accomplishes this using the supplied "Kitty's Parser Algorithm".
      * <p>
      * Opening brackets are pushed onto a stack along with their line numbers.
      * When a closing bracket is encountered, it is compared against the most
