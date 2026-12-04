@@ -173,8 +173,9 @@ public class MyDLL implements ListADT {
 		for (int i = 0; i < count; i++) {
 			this.add(toAdd.get(i));
 		}
-		return true;
-	}
+		//Returns false if empty
+		return count > 0;
+	 }
 
 	/**
 	 * Returns the element at the given position.
