@@ -28,34 +28,28 @@ public class MyDLLNode {
 	private String element;
 
 	/**
-	 * Reference to the predecessor node immediately before this node in 
-	 * the chain, or {@code null} if this node is the head.
+	 * Reference to the predecessor node immediately before this node in the chain,
+	 * or {@code null} if this node is the head.
 	 */
 	private MyDLLNode pred;
 
 	/**
-	 * Reference to the successor node immediately after this node in the
-	 * chain, or {@code null} if this node is the tail.
+	 * Reference to the successor node immediately after this node in the chain, or
+	 * {@code null} if this node is the tail.
 	 */
 	private MyDLLNode succ;
 
 	// Constructors
 
 	/**
-	 * Constructs a new {@link MyDLLNode} that holds given {@link String}
-	 * element that is linked to the nodes on either side.
-	 * <p>
-	 * Use this constructor when inserting a node into an existing chain. The
-	 * {@code pred} parameter may be {@code null} to indicate that this node is 
-	 * the head of the list. The {@code succ} parameter may be {@code null} to 
-	 * indicate that this node is the tail of the list.
-	 * </p>
+	 * Constructs a node that holds the given element and is linked to the nodes on
+	 * either side of it.
 	 *
-	 * @param element the {@link String} element to store in this node
-	 * @param pred    the {@link MyDLLNode} immediately before this node in the
-	 *                chain, or {@code null} if this node is the head
-	 * @param succ    the {@link MyDLLNode} immediately after this node in the
-	 *                chain, or {@code null} if this node is the tail
+	 * @param element the element to store in this node
+	 * @param pred    the node before this one, or {@code null} if this node is the
+	 *                head
+	 * @param succ    the node after this one, or {@code null} if this node is the
+	 *                tail
 	 */
 	public MyDLLNode(String element, MyDLLNode pred, MyDLLNode succ) {
 		this.element = element;
@@ -64,16 +58,10 @@ public class MyDLLNode {
 	}
 
 	/**
-	 * Constructs a new {@link MyDLLNode} that holds given {@link String}
-	 * element with no nodes on either side.
-	 * <p>
-	 * Both {@code pred} and {@code succ} are initialized to {@code null}, so 
-	 * the node is not linked to any other node when it is created. The links 
-	 * can be set afterwards using {@link #setPred(MyDLLNode)} 
-	 * and {@link #setSucc(MyDLLNode)}.
-	 * </p>
+	 * Creates a node that holds the given element and is not linked to any other
+	 * node yet.
 	 *
-	 * @param element the {@link String} element to store in this node
+	 * @param element the element to store in this node
 	 */
 	public MyDLLNode(String element) {
 		this.element = element;
@@ -84,104 +72,66 @@ public class MyDLLNode {
 	// Getters and Setters
 
 	/**
-	 * Returns the {@link String} element stored in this node.
+	 * Returns the element stored in this node.
 	 *
-	 * @return the {@link String} element held by this node; 
-	 * may be {@code null} if {@code null} was explicitly stored
+	 * @return the element in this node
 	 */
 	public String getElement() {
 		return this.element;
 	}
 
 	/**
-	 * Replaces the {@link String} element stored in this node with 
-	 * the specified value.
-	 * <p>
-	 * The {@code succ} and {@code pred} references of this node are unaffected
-	 * by this call.
-	 * </p>
+	 * Replaces the element stored in this node.
 	 *
-	 * @param element the new {@link String} element to store in this node
+	 * @param element the new element
 	 */
 	public void setElement(String element) {
 		this.element = element;
 	}
 
 	/**
-	 * Returns the predecessor of this node - the {@link MyDLLNode} immediately
-	 * before this node in the doubly linked chain.
-	 * 
-	 * @return the predecessor {@link MyDLLNode}, or {@code null} if this node is
-	 *         the head of the list
+	 * Returns the node before this one.
+	 *
+	 * @return the previous node, or {@code null} if this node is the head
 	 */
 	public MyDLLNode getPred() {
 		return this.pred;
 	}
 
 	/**
-	 * Sets the predecessor of this node to the specified {@link MyDLLNode}
-	 * <p>
-	 * Pass {@code null} to make this node the new head of the list. The
-	 * {@link String} element stored in this node is unaffected by this call.
-	 * </p>
-	 * 
-	 * @param pred the {@link MyDLLNode} to set as this node's predecessor, or
-	 *             {@code null} to indicate no predecessor
+	 * Sets the node before this one.
+	 *
+	 * @param pred the new previous node, or {@code null} if this node is the head
 	 */
 	public void setPred(MyDLLNode pred) {
 		this.pred = pred;
 	}
 
 	/**
-	 * Returns the successor of this node — the {@link MyDLLNode} immediately after
-	 * this node in the doubly linked chain.
+	 * Returns the node after this one.
 	 *
-	 * @return the successor {@link MyDLLNode}, or {@code null} if this node is the
-	 *         tail of the list
+	 * @return the next node, or {@code null} if this node is the tail
 	 */
 	public MyDLLNode getSucc() {
 		return this.succ;
 	}
 
 	/**
-	 * Sets the successor of this node to the specified {@link MyDLLNode}.
-	 * <p>
-	 * Pass {@code null} to make this node the new tail of the list. The
-	 * {@link String} element stored in this node is unaffected by this call.
-	 * </p>
+	 * Sets the node after this one.
 	 *
-	 * @param succ the {@link MyDLLNode} to set as this node's successor, or
-	 *             {@code null} to indicate no successor
+	 * @param succ the new next node, or {@code null} if this node is the tail
 	 */
 	public void setSucc(MyDLLNode succ) {
 		this.succ = succ;
 	}
 
 	/**
-	 * Returns a {@link String} representation of this node
-	 * <p>
-	 * The output includes the {@link String} element stored in this node and the
-	 * elements of its predecessor and successor. If either neighbour is
-	 * {@code null}, the string {@code "null"} is shown in its place.
-	 * </p>
-	 * <p>
-	 * Only the neighbours' elements are printed, not the neighbour nodes
-	 * themselves. Printing the nodes would call their {@code toString()}, and
-	 * because each node links back to the other, this would recurse forever and
-	 * cause a {@link StackOverflowError}.
-	 * </p>
+	 * Returns this node's element and the elements of the nodes on either side of
+	 * it. Only the neighbours' elements are printed, because printing the neighbour
+	 * nodes themselves would loop forever.
 	 *
-	 * <p>
-	 * Example output for a node holding {@code "B"} between nodes holding
-	 * {@code "A"} and {@code "C"}:
-	 * </p>
-	 * 
-	 * <pre>
-	 *   Node element: B, predecessor: A, successor: C
-	 * </pre>
-	 *
-	 * @return a {@link String} describing this node's element and the elements of
-	 *         its predecessor and successor
+	 * @return a description of this node, for example
+	 *         {@code Node element: B, predecessor: A, successor: C}
 	 */
 	@Override
 	public String toString() {
