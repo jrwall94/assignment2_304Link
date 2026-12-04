@@ -69,6 +69,9 @@ public class Parser {
 		int errorCount = 0;
 		int lineNumber = 0;
 		
+		// Tree Map to print the errors in ascending line order
+		TreeMap<Integer, MyArrayList> errorMap = new TreeMap<>();
+		
 		// Opening and closing brackets paired in a map with closing as key and opening as value
 		Map<String, String> bracketPairs = Map.of(
 			")", "(",
@@ -139,9 +142,10 @@ public class Parser {
 									errorQLine.enqueue(tempLine);
 								}
 								
-								// Pop the matching bracket
-								stack.pop();
-								stackLine.pop();
+								// Pop the matching bracket, report the error
+								addError(errorMap, stackLine.pop(), stack.pop());
+								errorCount++;
+								
 							}
 							else {
 								extrasQ.enqueue(c);
@@ -166,9 +170,7 @@ public class Parser {
 				errorQ.enqueue(stack.pop());
 				errorQLine.enqueue(stackLine.pop());
 			}
-			
-			// Tree Map to print the errors in ascending line order
-			TreeMap<Integer, MyArrayList> errorMap = new TreeMap<>();
+
 			
 			// Repeat until both queues are empty
 			while (errorQ.size() > 0 || extrasQ.size() > 0) {
